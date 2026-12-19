@@ -26,10 +26,14 @@ interactive_checkout() {
 
 checkout() {
   arg="$1"
-  matching_branches="$(git branch --list $arg)"
-  if [[ -z $matching_branches ]]; then
-    echo "No branch found containing $arg in its name"
+  if [[ "$arg" == "-" ]]; then
+    git checkout -
   else
-    interactive_checkout "$matching_branches"
+    matching_branches="$(git branch --list $arg)"
+    if [[ -z $matching_branches ]]; then
+      echo "No branch found containing $arg in its name"
+    else
+      interactive_checkout "$matching_branches"
+    fi
   fi
 }
